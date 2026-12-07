@@ -1,0 +1,1635 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #f6faf4;
+  color: #183b2b;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+.app {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* NAVIGATION */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+  background: rgba(255, 255, 255, 0.95);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 20px rgba(20, 70, 35, 0.07);
+  backdrop-filter: blur(12px);
+}
+
+.navbar h2 {
+  font-family: 'Outfit', sans-serif;
+  color: #168044;
+  font-size: 25px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #244b35;
+  font-weight: 600;
+  font-size: 14px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover {
+  color: #20a45b;
+}
+
+/* HERO */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+  padding: 125px 20px 115px;
+  color: white;
+  background:
+    radial-gradient(circle at 15% 20%, #27784b 0%, transparent 35%),
+    radial-gradient(circle at 85% 75%, #245f3c 0%, transparent 35%),
+    linear-gradient(135deg, #0d3825, #17633b, #103d2a);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 850px;
+  margin: auto;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 10px 18px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 30px;
+  background: rgba(255,255,255,0.1);
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 700;
+}
+
+.hero h1 {
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.1;
+  margin-bottom: 24px;
+  font-weight: 800;
+}
+
+.hero h1 span {
+  color: #b8ed73;
+}
+
+.hero p {
+  max-width: 650px;
+  margin: auto auto 32px;
+  font-size: 18px;
+  line-height: 1.8;
+  color: #e0f2e4;
+}
+
+.hero-buttons button {
+  padding: 15px 30px;
+  margin: 8px;
+  border: none;
+  border-radius: 50px;
+  background: #a7e85a;
+  color: #143d27;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.hero-buttons button:hover {
+  transform: translateY(-4px);
+  background: white;
+}
+
+.hero-buttons .secondary-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid #d1ead7;
+}
+
+.hero-note {
+  margin-top: 30px;
+  color: #d4ead9;
+  font-size: 14px;
+}
+
+/* FLOATING FOOD ANIMATION */
+
+.floating-food {
+  position: absolute;
+  z-index: 1;
+  font-size: 48px;
+  opacity: 0.65;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 12px rgba(0,0,0,0.2));
+}
+
+.food-one {
+  top: 12%;
+  left: 9%;
+  animation: floatOne 6s ease-in-out infinite;
+}
+
+.food-two {
+  top: 18%;
+  right: 12%;
+  animation: floatTwo 7s ease-in-out infinite;
+}
+
+.food-three {
+  bottom: 18%;
+  left: 17%;
+  animation: floatThree 8s ease-in-out infinite;
+}
+
+.food-four {
+  bottom: 15%;
+  right: 16%;
+  animation: floatOne 7s ease-in-out infinite reverse;
+}
+
+.food-five {
+  top: 52%;
+  left: 4%;
+  animation: floatTwo 9s ease-in-out infinite;
+}
+
+.food-six {
+  top: 55%;
+  right: 5%;
+  animation: floatThree 6s ease-in-out infinite;
+}
+
+@keyframes floatOne {
+  0%, 100% {
+    transform: translateY(0) rotate(-10deg);
+  }
+  50% {
+    transform: translateY(-28px) rotate(12deg);
+  }
+}
+
+@keyframes floatTwo {
+  0%, 100% {
+    transform: translateY(0) rotate(8deg);
+  }
+  50% {
+    transform: translateY(25px) rotate(-12deg);
+  }
+}
+
+@keyframes floatThree {
+  0%, 100% {
+    transform: translate(0, 0) rotate(-5deg);
+  }
+  50% {
+    transform: translate(12px, -22px) rotate(15deg);
+  }
+}
+
+/* ABOUT */
+
+.about {
+  padding: 85px 10%;
+  text-align: center;
+  background: white;
+}
+
+.about h2,
+.how-it-works h2,
+.dashboard > h2 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 36px;
+  color: #187c43;
+  margin-bottom: 20px;
+}
+
+.about p {
+  max-width: 800px;
+  margin: auto;
+  color: #617166;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+/* HOW IT WORKS */
+
+.how-it-works {
+  padding: 85px 8%;
+  text-align: center;
+  background: #f0f7ee;
+}
+
+.how-it-works h2 {
+  margin-bottom: 45px;
+}
+
+.steps {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.step-card {
+  width: 280px;
+  padding: 35px 25px;
+  background: white;
+  border-radius: 20px;
+  border: 1px solid #e3eee3;
+  box-shadow: 0 10px 30px rgba(25, 75, 40, 0.06);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.step-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(25, 75, 40, 0.12);
+}
+
+.step-card h3 {
+  color: #21834a;
+  margin-bottom: 18px;
+}
+
+.step-card h4 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+.step-card p {
+  color: #69776d;
+  line-height: 1.7;
+}
+
+/* DONATION FORM */
+
+#donate {
+  padding: 85px 20px;
+  background: linear-gradient(135deg, #e5f5e9, #f7fbf4);
+}
+
+.donation-form,
+.ngo-form {
+  max-width: 650px;
+  margin: auto;
+  padding: 40px;
+  background: white;
+  border: 1px solid #e1ede2;
+  border-radius: 22px;
+  box-shadow: 0 15px 45px rgba(20, 70, 35, 0.09);
+}
+
+.donation-form h2,
+.ngo-form h2 {
+  font-family: 'Outfit', sans-serif;
+  text-align: center;
+  color: #187c43;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.donation-form > p,
+.ngo-form > p {
+  text-align: center;
+  color: #738078;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.donation-form form,
+.ngo-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.donation-form label,
+.ngo-form label {
+  font-weight: 700;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.donation-form input,
+.donation-form select,
+.ngo-form input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d7e4d8;
+  border-radius: 10px;
+  background: #fbfdfb;
+  font-size: 15px;
+  outline: none;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.donation-form input:focus,
+.donation-form select:focus,
+.ngo-form input:focus {
+  border-color: #269653;
+  box-shadow: 0 0 0 3px rgba(38, 150, 83, 0.12);
+}
+
+.donation-form button,
+.ngo-form button {
+  margin-top: 20px;
+  padding: 16px;
+  background: #21834a;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.donation-form button:hover,
+.ngo-form button:hover {
+  background: #125f34;
+  transform: translateY(-2px);
+}
+
+.success-message {
+  margin-top: 20px;
+  padding: 14px;
+  background: #e8f8e9;
+  color: #187c43;
+  text-align: center;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+/* NGO SECTION */
+
+.ngo-section {
+  padding: 85px 20px;
+  background: white;
+}
+
+/* DONATION DASHBOARD */
+
+.dashboard {
+  padding: 85px 8%;
+  text-align: center;
+  background: #f0f7ee;
+}
+
+.dashboard > p {
+  color: #738078;
+  margin-bottom: 35px;
+}
+
+.dashboard-count {
+  display: inline-block;
+  min-width: 200px;
+  padding: 28px 40px;
+  margin-bottom: 40px;
+  background: white;
+  border: 1px solid #dcebdd;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(20, 70, 35, 0.07);
+}
+
+.dashboard-count h3 {
+  font-family: 'Outfit', sans-serif;
+  font-size: 45px;
+  color: #21834a;
+}
+
+.dashboard-count p {
+  color: #68776b;
+  margin-top: 8px;
+}
+
+.donation-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.donation-card {
+  padding: 28px;
+  text-align: left;
+  background: white;
+  border: 1px solid #e0ebe0;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(20, 70, 35, 0.06);
+  transition: transform 0.3s;
+}
+
+.donation-card:hover {
+  transform: translateY(-6px);
+}
+
+.donation-card h3 {
+  color: #187c43;
+  font-family: 'Outfit', sans-serif;
+  font-size: 22px;
+  margin-bottom: 18px;
+}
+
+.donation-card p {
+  color: #657368;
+  margin: 12px 0;
+  line-height: 1.6;
+}
+
+.status-pending {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: #fff3d9;
+  color: #966400;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.empty-message {
+  padding: 25px;
+  color: #718075;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 30px 20px;
+  text-align: center;
+  background: #103d2a;
+  color: #e0f2e4;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .navbar {
+    flex-direction: column;
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .hero {
+    padding: 90px 20px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .floating-food {
+    font-size: 28px;
+    opacity: 0.4;
+  }
+
+  .about,
+  .how-it-works,
+  .dashboard {
+    padding: 60px 20px;
+  }
+
+  .about h2,
+  .how-it-works h2,
+  .dashboard > h2 {
+    font-size: 29px;
+  }
+
+  .donation-form,
+  .ngo-form {
+    padding: 25px 20px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================= */
+/* FOODBRIDGE AI - IMPACT SECTION */
+/* ============================= */
+
+.impact-section {
+  padding: 90px 8%;
+  text-align: center;
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7, #ffffff);
+  position: relative;
+  overflow: hidden;
+}
+
+.impact-heading span {
+  color: #16a34a;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.impact-heading h2 {
+  font-size: 38px;
+  color: #14532d;
+  margin: 15px 0;
+  font-weight: 800;
+}
+
+.impact-heading p {
+  color: #64748b;
+  font-size: 16px;
+  margin-bottom: 45px;
+}
+
+.impact-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1050px;
+  margin: auto;
+}
+
+.impact-card {
+  padding: 35px 20px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #ffffff, #f0fdf4);
+  border: 1px solid #bbf7d0;
+  box-shadow: 0 12px 30px rgba(22, 101, 52, 0.09);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: impactAppear 0.8s ease both;
+}
+
+
+
+.impact-card:hover {
+  transform: translate3d(0, -15px, 0) scale(1.04) !important;
+  box-shadow: 0 25px 45px rgba(22, 101, 52, 0.25);
+  border-color: #16a34a;
+  cursor: pointer;
+}
+
+
+
+.impact-icon {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.impact-card h3 {
+  font-size: 42px;
+  color: #15803d;
+  margin: 5px 0;
+  font-weight: 800;
+}
+
+.impact-card p {
+  color: #475569;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+@keyframes impactAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .impact-container {
+    grid-template-columns: 1fr;
+  }
+
+  .impact-heading h2 {
+    font-size: 29px;
+  }
+
+  .impact-section {
+    padding: 65px 6%;
+  }
+}
+/* ==============================
+   SMART NGO MATCHING SECTION
+============================== */
+
+.matching-section {
+  padding: 90px 8%;
+  background: linear-gradient(135deg, #f0fdf4, #ecfdf5, #ffffff);
+  position: relative;
+  overflow: hidden;
+}
+
+.matching-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.matching-heading span {
+  color: #16a34a;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.matching-heading h2 {
+  color: #14532d;
+  font-size: 36px;
+  margin: 15px 0;
+  font-weight: 800;
+}
+
+.matching-heading p {
+  color: #64748b;
+  font-size: 16px;
+}
+
+.matching-list {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  gap: 28px;
+}
+
+.matching-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #bbf7d0;
+  border-radius: 24px;
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 30px;
+  box-shadow: 0 12px 35px rgba(22, 101, 52, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: matchingAppear 0.7s ease both;
+}
+
+.matching-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 45px rgba(22, 101, 52, 0.16);
+}
+
+.matching-donation {
+  padding: 22px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+}
+
+.matching-donation h3 {
+  color: #166534;
+  font-size: 23px;
+  margin-bottom: 20px;
+  text-transform: capitalize;
+}
+
+.matching-donation p,
+.matched-ngo p {
+  color: #475569;
+  margin: 12px 0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.matching-results h4 {
+  color: #14532d;
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+.matched-ngo {
+  padding: 20px;
+  margin-bottom: 15px;
+  border: 1px solid #86efac;
+  border-left: 5px solid #16a34a;
+  border-radius: 16px;
+  background: #f0fdf4;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.matched-ngo:hover {
+  transform: translateX(5px);
+  background: #dcfce7;
+}
+
+.matched-ngo h4 {
+  color: #166534;
+  font-size: 18px;
+  margin-bottom: 12px;
+  text-transform: capitalize;
+}
+
+.match-status {
+  display: inline-block;
+  padding: 8px 14px;
+  margin-top: 8px;
+  border-radius: 30px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.no-match {
+  padding: 20px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 14px;
+  color: #9a3412;
+  line-height: 1.7;
+}
+
+.matching-empty {
+  max-width: 700px;
+  margin: auto;
+  padding: 40px 25px;
+  text-align: center;
+  background: white;
+  border: 1px solid #bbf7d0;
+  border-radius: 22px;
+  box-shadow: 0 10px 30px rgba(22, 101, 52, 0.08);
+}
+
+.matching-empty h3 {
+  color: #166534;
+  margin-bottom: 12px;
+}
+
+.matching-empty p {
+  color: #64748b;
+}
+
+.matching-note {
+  max-width: 1000px;
+  margin: 30px auto 0;
+  padding: 16px;
+  border-radius: 12px;
+  background: #ecfdf5;
+  color: #166534;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@keyframes matchingAppear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .matching-section {
+    padding: 65px 6%;
+  }
+
+  .matching-heading h2 {
+    font-size: 27px;
+  }
+
+  .matching-card {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 22px;
+  }
+
+  .matching-donation {
+    padding: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matching-card,
+  .matched-ngo {
+    animation: none;
+    transition: none;
+  }
+}
+/* NGO MATCH SCORE */
+
+.match-score {
+  margin: 18px 0 12px;
+}
+
+.match-score strong {
+  display: block;
+  color: #166534;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.match-score-track {
+  width: 100%;
+  height: 12px;
+  background: #dcfce7;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.match-score-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #22c55e, #15803d);
+  border-radius: 20px;
+  transition: width 1s ease;
+  animation: scoreGrow 1.2s ease;
+}
+
+@keyframes scoreGrow {
+  from {
+    width: 0;
+  }
+}
+/* DONATION ACCEPTANCE SYSTEM */
+
+.accept-donation-btn {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(22, 163, 74, 0.2);
+  transition: all 0.3s ease;
+}
+
+.accept-donation-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(135deg, #15803d, #166534);
+  box-shadow: 0 10px 22px rgba(22, 163, 74, 0.3);
+}
+
+.acceptance-notice {
+  max-width: 900px;
+  margin: 0 auto 25px;
+  padding: 16px 20px;
+  border: 1px solid #86efac;
+  border-radius: 14px;
+  background: #dcfce7;
+  color: #166534;
+  text-align: center;
+  font-weight: 700;
+  animation: matchingAppear 0.5s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accept-donation-btn {
+    transition: none;
+  }
+}
+/* FOOD SAFETY REVIEW AGENT */
+
+.safety-review {
+  padding: 22px;
+  margin-bottom: 25px;
+  background: linear-gradient(135deg, #f0fdf4, #ffffff);
+  border: 1px solid #bbf7d0;
+  border-radius: 18px;
+}
+
+.safety-review h4 {
+  color: #166534;
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.safety-progress {
+  color: #64748b;
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.safety-check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 0;
+  border-bottom: 1px solid #dcfce7;
+  color: #475569;
+  font-size: 13px;
+}
+
+.safety-check strong {
+  margin-left: auto;
+  color: #15803d;
+  font-size: 12px;
+}
+
+.safety-check span:first-child {
+  color: #16a34a;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.safety-warning {
+  padding: 12px;
+  margin-top: 15px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  border-radius: 10px;
+  color: #9a3412;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.safety-human-review {
+  padding: 15px;
+  margin-top: 18px;
+  background: #eff6ff;
+  border-left: 4px solid #3b82f6;
+  border-radius: 10px;
+}
+
+.safety-human-review strong {
+  color: #1d4ed8;
+  font-size: 14px;
+}
+
+.safety-human-review p {
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+
+.human-review-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 13px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.human-review-checkbox input {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  accent-color: #16a34a;
+  cursor: pointer;
+}
+
+.accept-donation-btn:disabled {
+  background: #94a3b8;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+  opacity: 0.7;
+}
+/* FOODBRIDGE MULTI-AGENT WORKFLOW */
+
+.agent-workflow {
+  padding: 90px 8%;
+  background: linear-gradient(135deg, #ecfdf5, #f0fdf4, #ffffff);
+}
+
+.agent-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.agent-heading span {
+  color: #16a34a;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.agent-heading h2 {
+  color: #14532d;
+  font-size: 36px;
+  margin: 15px 0;
+}
+
+.agent-heading p {
+  color: #64748b;
+}
+
+.agent-list {
+  max-width: 950px;
+  margin: auto;
+  display: grid;
+  gap: 20px;
+}
+
+.agent-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 25px;
+  background: white;
+  border: 1px solid #bbf7d0;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(22, 101, 52, 0.07);
+  transition: all 0.3s ease;
+}
+
+.agent-card:hover,
+.agent-card.agent-active {
+  border-color: #16a34a;
+  box-shadow: 0 15px 35px rgba(22, 101, 52, 0.13);
+  transform: translateY(-4px);
+}
+
+.agent-icon {
+  font-size: 42px;
+  min-width: 55px;
+  text-align: center;
+}
+
+.agent-info {
+  flex: 1;
+}
+
+.agent-number {
+  color: #16a34a;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.agent-info h3 {
+  color: #14532d;
+  margin: 7px 0;
+  font-size: 19px;
+}
+
+.agent-info p {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.agent-output {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 7px 12px;
+  background: #f0fdf4;
+  color: #15803d;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.agent-indicator {
+  padding: 8px 13px;
+  background: #f1f5f9;
+  color: #64748b;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.agent-active .agent-indicator {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.agent-demo {
+  max-width: 950px;
+  margin: 40px auto 0;
+  padding: 30px;
+  background: linear-gradient(135deg, #14532d, #166534);
+  border-radius: 22px;
+  color: white;
+  text-align: center;
+}
+
+.agent-demo h3 {
+  font-size: 23px;
+  margin-bottom: 18px;
+}
+
+.agent-demo p {
+  line-height: 1.7;
+  margin: 10px 0;
+}
+
+.agent-demo button {
+  margin-top: 18px;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 12px;
+  background: #bbf7d0;
+  color: #14532d;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.agent-demo button:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+.agent-demo-note {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-top: 20px !important;
+}
+
+@media (max-width: 768px) {
+  .agent-workflow {
+    padding: 65px 6%;
+  }
+
+  .agent-heading h2 {
+    font-size: 27px;
+  }
+
+  .agent-card {
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+  .agent-indicator {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .agent-card,
+  .agent-demo button {
+    transition: none;
+  }
+}
+
+/* =====================================
+   FOODBRIDGE AI - ANIMATED PAGE BACKGROUND
+===================================== */
+
+html {
+  min-height: 100%;
+  background: #f4faf4;
+}
+
+body {
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Moving gradient background */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(74, 222, 128, 0.20),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 30%,
+      rgba(163, 230, 53, 0.18),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 50% 85%,
+      rgba(45, 212, 191, 0.16),
+      transparent 40%
+    ),
+    linear-gradient(
+      120deg,
+      #f0fdf4,
+      #ecfccb,
+      #f0fdfa,
+      #f7fee7
+    );
+
+  background-size: 200% 200%;
+  animation: foodBridgeBackground 18s ease-in-out infinite;
+}
+
+/* Smooth background movement */
+
+@keyframes foodBridgeBackground {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Keep main application transparent */
+
+.app {
+  background: transparent !important;
+}
+
+/* Accessibility: respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  body::before {
+    animation: none;
+  }
+}
+
+/* FOODBRIDGE AI - REAL FOOD DONATION VIDEO BACKGROUND */
+
+.food-video-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+  background: #173d27;
+}
+
+.food-video-background video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.food-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 40, 20, 0.48);
+  pointer-events: none;
+}
+
+/* Keep website content visible */
+
+.app {
+  position: relative;
+  z-index: 1;
+  background: transparent !important;
+}
+
+/* AI PEOPLE ANIMATED BACKGROUND */
+
+.ai-people-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(120deg, #102b20, #183d2c, #102c36);
+}
+
+.scene-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 40%, #55a76b30, transparent 35%),
+    radial-gradient(circle at 80% 60%, #f4a34020, transparent 35%);
+}
+
+.ai-volunteer {
+  position: absolute;
+  bottom: 12%;
+  width: 110px;
+  height: 260px;
+  animation: volunteerMove 5s ease-in-out infinite;
+}
+
+.volunteer-one { left: 12%; }
+.volunteer-two {
+  left: 43%;
+  animation-delay: 1.2s;
+}
+.volunteer-three {
+  right: 12%;
+  animation-delay: 2.2s;
+}
+
+.person-head {
+  position: absolute;
+  top: 5px;
+  left: 32px;
+  width: 48px;
+  height: 55px;
+  border-radius: 48% 48% 45% 45%;
+  background: #c98e68;
+  z-index: 2;
+}
+
+.person-hair {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 48px;
+  height: 22px;
+  border-radius: 50% 50% 20% 20%;
+  background: #28221e;
+}
+
+.person-body {
+  position: absolute;
+  top: 57px;
+  left: 20px;
+  width: 72px;
+  height: 105px;
+  border-radius: 22px 22px 12px 12px;
+}
+
+.green-body { background: #49a66b; }
+.orange-body { background: #e89a50; }
+.blue-body { background: #5796b8; }
+
+.person-arm {
+  position: absolute;
+  top: 68px;
+  width: 17px;
+  height: 85px;
+  border-radius: 20px;
+  background: #c98e68;
+  transform-origin: top center;
+}
+
+.arm-one {
+  left: 12px;
+  transform: rotate(35deg);
+  animation: armMove 2s ease-in-out infinite alternate;
+}
+
+.arm-two {
+  right: 8px;
+  transform: rotate(-35deg);
+  animation: armMove 2s ease-in-out infinite alternate-reverse;
+}
+
+.food-box {
+  position: absolute;
+  top: 112px;
+  left: 36px;
+  font-size: 30px;
+  animation: foodMove 2s ease-in-out infinite alternate;
+}
+
+.person-legs {
+  position: absolute;
+  top: 155px;
+  left: 32px;
+  width: 45px;
+  height: 85px;
+  border-left: 16px solid #263e38;
+  border-right: 16px solid #263e38;
+  border-radius: 8px;
+}
+
+.floating-meal {
+  position: absolute;
+  font-size: 28px;
+  opacity: 0.7;
+  animation: floatMeal 6s ease-in-out infinite;
+}
+
+.meal-one { left: 28%; top: 25%; }
+.meal-two {
+  right: 28%;
+  top: 35%;
+  animation-delay: 2s;
+}
+.meal-three {
+  left: 65%;
+  top: 75%;
+  animation-delay: 3s;
+}
+
+@keyframes volunteerMove {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes armMove {
+  from { rotate: -8deg; }
+  to { rotate: 12deg; }
+}
+
+@keyframes foodMove {
+  from { transform: translateY(0); }
+  to { transform: translateY(-8px); }
+}
+
+@keyframes floatMeal {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-25px) rotate(12deg); }
+}
+
+/* Keep website content above background */
+
+.app {
+  position: relative;
+  background: transparent !important;
+}
+
+.app > :not(.ai-people-background) {
+  position: relative;
+  z-index: 1;
+}
+
+/* FIX FOODBRIDGE BACKGROUND LAYERING */
+
+.ai-people-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  background: transparent !important;
+}
+
+.app > :not(.ai-people-background) {
+  position: relative;
+  z-index: 2;
+}
+
+.navbar,
+.hero,
+.about-section,
+.how-section,
+.footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* FOODBRIDGE AI - IMPROVE CONTENT VISIBILITY */
+
+.ai-people-background {
+  opacity: 0.22;
+}
+
+/* Keep hero content readable */
+
+.hero {
+  position: relative;
+  background: rgba(8, 28, 19, 0.48);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 5;
+  max-width: 850px;
+  margin: auto;
+  padding: 80px 25px;
+}
+
+.hero h1,
+.hero p,
+.hero-tag {
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+}
+
+/* Improve other section readability */
+
+.about-section,
+.how-section {
+  position: relative;
+  background: rgba(8, 28, 19, 0.88);
+  color: white;
+  padding: 60px 30px;
+}
+
+.about-section h2,
+.how-section h2,
+.about-section p,
+.how-section p {
+  color: white;
+}
+
+/* Navigation visibility */
+
+.navbar {
+  position: relative;
+  z-index: 10;
+  background: rgba(8, 28, 19, 0.92);
+}
+
+.navbar h2,
+.navbar a {
+  color: white;
+}
+
+/* FIX HOW IT WORKS STEP CARDS */
+
+.steps-container {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.step-card {
+  background: #ffffff !important;
+  color: #183d2c !important;
+  padding: 30px 20px;
+  border-radius: 18px;
+  min-height: 180px;
+  text-align: center;
+}
+
+.step-card h3 {
+  color: #176b3a !important;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.step-card p {
+  color: #263b30 !important;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 1 !important;
+}
+
+@media (max-width: 768px) {
+  .steps-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .steps-container {
+    grid-template-columns: 1fr;
+  }
+}
+
