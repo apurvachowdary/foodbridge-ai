@@ -31,7 +31,7 @@ function DonationForm() {
     try {
       // Send donation to Python FastAPI backend
       const response = await fetch(
-        'http://127.0.0.1:8000/donations',
+        'https://foodbridge-ai-api.onrender.com/donations',
         {
           method: 'POST',
           headers: {

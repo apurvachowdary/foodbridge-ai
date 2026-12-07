@@ -15,7 +15,7 @@ function NGOMatching() {
 
       // Fetch donations from Supabase through FastAPI
       const response = await fetch(
-        'http://127.0.0.1:8000/donations'
+        'https://foodbridge-ai-api.onrender.com/donations'
       );
 
       if (!response.ok) {
@@ -114,7 +114,7 @@ function NGOMatching() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/donations/${donationId}/accept`,
+        `https://foodbridge-ai-api.onrender.com/donations/${donationId}/accept`,
         {
           method: 'PATCH',
           headers: {

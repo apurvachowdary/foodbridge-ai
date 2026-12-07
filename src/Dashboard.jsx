@@ -10,7 +10,7 @@ function Dashboard() {
 
   async function loadDonations() {
     const response = await fetch(
-      'http://127.0.0.1:8000/donations'
+      'https://foodbridge-ai-api.onrender.com/donations'
     );
 
     if (!response.ok) {
@@ -28,7 +28,7 @@ function Dashboard() {
     async function initialLoad() {
       try {
         const response = await fetch(
-          'http://127.0.0.1:8000/donations'
+          'https://foodbridge-ai-api.onrender.com/donations'
         );
 
         if (!response.ok) {
@@ -76,7 +76,7 @@ function Dashboard() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/donations/${donationId}/tracking`,
+        `https://foodbridge-ai-api.onrender.com/donations/${donationId}/tracking`,
         {
           method: 'PATCH',
           headers: {
