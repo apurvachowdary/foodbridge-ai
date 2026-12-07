@@ -21,25 +21,22 @@ function ImpactStats() {
 
     async function updateStats() {
       try {
-        // Fetch donations from Supabase through the backend
-        const response = await fetch(`${API_URL}/donations`);
+        const [donationsResponse, ngosResponse] = await Promise.all([
+          fetch(`${API_URL}/donations`),
+          fetch(`${API_URL}/ngos`)
+        ]);
 
-        if (!response.ok) {
-          throw new Error('Could not fetch donations');
+        if (!donationsResponse.ok || !ngosResponse.ok) {
+          throw new Error('Could not fetch impact statistics');
         }
 
-        const donations = await response.json();
+        const donations = await donationsResponse.json();
+        const ngos = await ngosResponse.json();
 
-        // Calculate total meals
         const totalMeals = donations.reduce(
           (total, donation) =>
             total + Number(donation.quantity || 0),
           0
-        );
-
-        // NGO count temporarily comes from localStorage
-        const ngos = JSON.parse(
-          localStorage.getItem('foodbridge-ngos') || '[]'
         );
 
         if (isMounted) {

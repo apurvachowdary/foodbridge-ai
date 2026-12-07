@@ -11,49 +11,67 @@ function NGOForm() {
   });
 
   const [message, setMessage] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   function handleChange(event) {
     const { name, value } = event.target;
 
-    setFormData({
-      ...formData,
+    setFormData((previousData) => ({
+      ...previousData,
       [name]: value
-    });
+    }));
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
 
-    const ngos = JSON.parse(
-      localStorage.getItem('foodbridge-ngos') || '[]'
-    );
+    setMessage('');
+    setIsSubmitting(true);
 
-    const newNGO = {
-      ...formData,
-      id: Date.now()
-    };
+    try {
+      const response = await fetch(
+        'https://foodbridge-ai-api.onrender.com/ngos',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            ...formData,
+            capacity: Number(formData.capacity)
+          })
+        }
+      );
 
-    ngos.push(newNGO);
+      const result = await response.json();
 
-    localStorage.setItem(
-      'foodbridge-ngos',
-      JSON.stringify(ngos)
-    );
+      if (!response.ok) {
+        throw new Error(
+          result.detail || 'NGO registration failed.'
+        );
+      }
 
-    // Update impact statistics immediately
-    window.dispatchEvent(
-      new Event('foodbridge-update')
-    );
+      window.dispatchEvent(
+        new Event('foodbridge-update')
+      );
 
-    setMessage('NGO registered successfully!');
+      setMessage('NGO registered successfully!');
 
-    setFormData({
-      ngoName: '',
-      contactPerson: '',
-      phone: '',
-      location: '',
-      capacity: ''
-    });
+      setFormData({
+        ngoName: '',
+        contactPerson: '',
+        phone: '',
+        location: '',
+        capacity: ''
+      });
+
+    } catch (error) {
+      setMessage(
+        error.message || 'Unable to register NGO. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -120,8 +138,8 @@ function NGOForm() {
             required
           />
 
-          <button type="submit">
-            Register NGO
+          <button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Registering...' : 'Register NGO'}
           </button>
         </form>
 

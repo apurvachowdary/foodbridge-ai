@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from 'react';
 
+const API_URL = 'https://foodbridge-ai-api.onrender.com';
+
 function NGOMatching() {
   const [matches, setMatches] = useState([]);
   const [notice, setNotice] = useState('');
@@ -13,21 +15,18 @@ function NGOMatching() {
     try {
       setError('');
 
-      // Fetch donations from Supabase through FastAPI
-      const response = await fetch(
-        'https://foodbridge-ai-api.onrender.com/donations'
-      );
+      // Fetch donations and NGOs from Supabase through FastAPI
+      const [donationsResponse, ngosResponse] = await Promise.all([
+        fetch(`${API_URL}/donations`),
+        fetch(`${API_URL}/ngos`)
+      ]);
 
-      if (!response.ok) {
-        throw new Error('Could not fetch donations.');
+      if (!donationsResponse.ok || !ngosResponse.ok) {
+        throw new Error('Could not fetch donations or NGOs.');
       }
 
-      const donations = await response.json();
-
-      // NGOs are currently stored in localStorage
-      const ngos = JSON.parse(
-        localStorage.getItem('foodbridge-ngos') || '[]'
-      );
+      const donations = await donationsResponse.json();
+      const ngos = await ngosResponse.json();
 
       const pendingDonations = donations.filter(
         donation => donation.status === 'Pending'
@@ -75,8 +74,10 @@ function NGOMatching() {
 
       setMatches(results);
     } catch (err) {
+      console.error('NGO matching error:', err);
+
       setError(
-        'Unable to load donations. Please check your backend connection.'
+        'Unable to load donations or NGOs. Please check your backend connection.'
       );
     } finally {
       setLoading(false);
@@ -114,7 +115,7 @@ function NGOMatching() {
 
     try {
       const response = await fetch(
-        `https://foodbridge-ai-api.onrender.com/donations/${donationId}/accept`,
+        `${API_URL}/donations/${donationId}/accept`,
         {
           method: 'PATCH',
           headers: {
@@ -144,7 +145,6 @@ function NGOMatching() {
         [donationId]: false
       }));
 
-      // Refresh donations from Supabase
       await findMatches();
 
       window.dispatchEvent(
