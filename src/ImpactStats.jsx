@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from 'react';
 
+const API_URL = 'https://foodbridge-ai-api.onrender.com';
+
 function ImpactStats() {
   const [stats, setStats] = useState({
     meals: 0,
@@ -15,26 +17,41 @@ function ImpactStats() {
   });
 
   useEffect(() => {
-    function updateStats() {
-      const donations = JSON.parse(
-        localStorage.getItem('foodbridge-donations') || '[]'
-      );
+    let isMounted = true;
 
-      const ngos = JSON.parse(
-        localStorage.getItem('foodbridge-ngos') || '[]'
-      );
+    async function updateStats() {
+      try {
+        // Fetch donations from Supabase through the backend
+        const response = await fetch(`${API_URL}/donations`);
 
-      const totalMeals = donations.reduce(
-        (total, donation) =>
-          total + Number(donation.quantity || 0),
-        0
-      );
+        if (!response.ok) {
+          throw new Error('Could not fetch donations');
+        }
 
-      setStats({
-        meals: totalMeals,
-        ngos: ngos.length,
-        donations: donations.length
-      });
+        const donations = await response.json();
+
+        // Calculate total meals
+        const totalMeals = donations.reduce(
+          (total, donation) =>
+            total + Number(donation.quantity || 0),
+          0
+        );
+
+        // NGO count temporarily comes from localStorage
+        const ngos = JSON.parse(
+          localStorage.getItem('foodbridge-ngos') || '[]'
+        );
+
+        if (isMounted) {
+          setStats({
+            meals: totalMeals,
+            ngos: ngos.length,
+            donations: donations.length
+          });
+        }
+      } catch (error) {
+        console.error('Impact stats error:', error);
+      }
     }
 
     updateStats();
@@ -43,6 +60,7 @@ function ImpactStats() {
     window.addEventListener('foodbridge-update', updateStats);
 
     return () => {
+      isMounted = false;
       window.removeEventListener('storage', updateStats);
       window.removeEventListener('foodbridge-update', updateStats);
     };
