@@ -21,8 +21,8 @@ supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 app = FastAPI(
     title="FoodBridge AI API",
-    description="Food donation and tracking API",
-    version="3.0.0"
+    description="Food donation and NGO registration API",
+    version="3.1.0"
 )
 
 app.add_middleware(
@@ -36,6 +36,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
 class Donation(BaseModel):
     donorName: str
     foodName: str
@@ -43,6 +44,14 @@ class Donation(BaseModel):
     foodType: str
     location: str
     preparationTime: str
+
+
+class NGO(BaseModel):
+    ngoName: str
+    contactPerson: str
+    phone: str
+    location: str
+    capacity: int
 
 
 class AcceptDonation(BaseModel):
@@ -74,6 +83,18 @@ def format_donation(item):
     }
 
 
+def format_ngo(item):
+    return {
+        "id": item["id"],
+        "ngoName": item["ngo_name"],
+        "contactPerson": item["contact_person"],
+        "phone": item["phone"],
+        "location": item["location"],
+        "capacity": item["capacity"],
+        "createdAt": item.get("created_at")
+    }
+
+
 @app.get("/")
 def home():
     return {
@@ -89,6 +110,58 @@ def health_check():
         "database": "Supabase configured"
     }
 
+
+# NGO REGISTRATION APIs
+
+@app.post("/ngos")
+def create_ngo(ngo: NGO):
+    try:
+        ngo_data = {
+            "ngo_name": ngo.ngoName,
+            "contact_person": ngo.contactPerson,
+            "phone": ngo.phone,
+            "location": ngo.location,
+            "capacity": ngo.capacity
+        }
+
+        result = (
+            supabase.table("ngos")
+            .insert(ngo_data)
+            .execute()
+        )
+
+        return {
+            "message": "NGO registered successfully!",
+            "ngo": format_ngo(result.data[0])
+        }
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"NGO registration failed: {str(error)}"
+        )
+
+
+@app.get("/ngos")
+def get_ngos():
+    try:
+        result = (
+            supabase.table("ngos")
+            .select("*")
+            .order("created_at", desc=True)
+            .execute()
+        )
+
+        return [format_ngo(item) for item in result.data]
+
+    except Exception as error:
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not retrieve NGOs: {str(error)}"
+        )
+
+
+# DONATION APIs
 
 @app.post("/donations")
 def create_donation(donation: Donation):
